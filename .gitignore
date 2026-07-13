@@ -1,0 +1,12 @@
+front/node_modules/
+front/dist/
+.npm-cache/
+.runtime/
+back/target/
+back/config/kdwebapi.properties
+back/config/field-capabilities.json
+runtime/logs/*.log
+release/*
+.idea/
+!back/config/kdwebapi.example.properties
+!release/.gitkeep

@@ -1,0 +1,153 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  application:
+    name: kingdee-query-api
+  jackson:
+    default-property-inclusion: non_null
+
+kingdee:
+  config-file: ${KINGDEE_CONFIG_FILE:config/kdwebapi.properties}
+  client:
+    connect-timeout-seconds: 5
+    request-timeout-seconds: 15
+    stock-timeout-seconds: 15
+    max-concurrent-requests: 8
+    acquire-timeout-millis: 500
+  circuit-breaker:
+    failure-rate-threshold: 50
+    sliding-window-size: 10
+    minimum-number-of-calls: 5
+    open-state-seconds: 20
+  cache:
+    suggestion-ttl-seconds: 20
+    suggestion-maximum-size: 1000
+    # 0 表示关闭详情缓存，保证每次查询都读取金蝶当前数据
+    record-ttl-seconds: 0
+    record-maximum-size: 5000
+  health:
+    authentication-cache-seconds: 30
+  query:
+    max-codes-per-request: 200
+  field-capability-file: ${KINGDEE_FIELD_CAPABILITY_FILE:config/field-capabilities.json}
+  modules:
+    - key: materials
+      label: 物料
+      form-id: BD_Material
+      id-field: FMATERIALID
+      code-field: FNumber
+      name-field: FName
+      search-label: 物料编码 / 名称
+      secondary-label: 物料名称
+      placeholder: 请输入物料编码；也可输入名称关键字后从下拉框选择
+      fields:
+        - key: FNumber
+          label: 编码
+          type: text
+        - key: FName
+          label: 名称
+          type: text
+        - key: FMaterialGroup.FName
+          label: 物料分组
+          type: text
+        - key: FCategoryID.FName
+          label: 存货类别
+          type: text
+        - key: FStockId.FName
+          label: 仓库
+          type: text
+        - key: FSpecification
+          label: 规格型号
+          type: text
+        - key: FMfgPolicyId.FName
+          label: 制造策略
+          type: text
+        - key: F_zjk_jianhao
+          label: 件号
+          type: text
+        - key: F_zjk_paihao
+          label: 牌号
+          type: text
+        - key: FDocumentStatus
+          label: 数据状态
+          type: status
+        - key: F_zjk_gfh
+          label: 规范号
+          type: text
+        - key: FForbidStatus
+          label: 禁用状态
+          type: forbidStatus
+        - key: FErpClsID
+          label: 物料属性
+          type: erpClass
+        - key: FBaseUnitId.FName
+          label: 基本单位
+          type: text
+        - key: FIsUsed
+          label: 已使用
+          type: boolean
+        - key: F_zjk_dxjh
+          label: 等效件号
+          type: text
+        - key: F_zjk_xlji
+          label: 型类级
+          type: text
+        - key: F_zjk_sfzmomgl
+          label: 是否在MOM管理
+          type: boolean
+        - key: F_zjk_sfyfy
+          label: 是否需要验/转开合格证
+          type: boolean
+        - key: FCreatorId.FName
+          label: 创建人
+          type: text
+        - key: F_zjk_sfrk
+          label: 是否入库
+          type: boolean
+        - key: F_zjk_sfyc
+          label: 是否清理
+          type: boolean
+        - key: FPurchaseUnitId.FName
+          label: 采购单位
+          type: text
+        - key: FPOBillTypeId.FName
+          label: 采购类型
+          type: text
+        - key: FPlanningStrategy
+          label: 计划策略
+          type: planningStrategy
+        - key: FOrderPolicy
+          label: 订货策略
+          type: orderPolicy
+        - key: FFixLeadTime
+          label: 固定提前期
+          type: number
+        - key: FVarLeadTime
+          label: 变动提前期
+          type: number
+        - key: FPlanGroupId.FName
+          label: 计划组
+          type: text
+        - key: FPlannerID.FName
+          label: 计划员
+          type: text
+        - key: FPlanMode
+          label: 计划模式
+          type: planMode
+        - key: FSafeStock
+          label: 安全库存
+          type: number
+        - key: FAllowPartDelay
+          label: 预计入库允许部分延后
+          type: boolean
+        - key: FAllowPartAhead
+          label: 预计入库允许部分提前
+          type: boolean
+        - key: FTimeFactorId.FName
+          label: 时间跨度系数
+          type: text
+        - key: FQtyFactorId.FName
+          label: 数量负荷系数
+          type: text
