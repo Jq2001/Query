@@ -26,123 +26,205 @@ public class FieldValidationService {
 
     private final KingdeeGateway gateway;
     private final FieldCapabilityRegistry registry;
-    private finao½¼òÚ$z{-®éÜj×Yˆ
-™\İ[œÚ^™J
-HH[Z]
-HÂˆœ™XZÎÂˆBˆBˆBˆÑÑÑT‹š[™›Êˆ›[ØÚ×ÛX]\šX[ÜİYÙÙ\İ[ÛœÈ[Ù[O^ßHÙ^]ÛÜ™^ßH[Z]^ßH›İĞÛİ[^ßH‹ˆ[Ù[K™Ù]Ù^J
-Kˆ]Y\Kˆ[Z]ˆ™\İ[œÚ^™J
-Bˆ
-NÂˆ™]\›ˆ™\İ[ÂˆB‚ˆİ™\œšYBˆX›XÈ\İ™XÛÜ™™\ÜÛœÙOˆ™XÛÜ™Ê[Ù[QYš[š][Ûˆ[Ù[K\İİš[™ÏˆÛÙ\ÊHÂˆ\İ™XÛÜ™™\ÜÛœÙOˆ™\İ[H™]È\œ˜^S\İ™XÛÜ™™\ÜÛœÙOŠ
-NÂˆYˆ
-ÛÙ\ÈOH[ÛÙ\Ëš\Ñ[\J
-JHÂˆ™]\›ˆ™\İ[ÂˆB‚ˆX\İš[™Ë[ØÚÓX]\šX[ˆX]\šX[ĞPÛÙHBˆ™]È[šÙY\ÚX\İš[™Ë[ØÚÓX]\šX[Š
-NÂˆ›Üˆ
-[ØÚÓX]\šX[X]\šX[ˆX]\šX[ÊHÂˆX]\šX[ĞPÛÙKœ]
-X]\šX[˜ÛÙKX]\šX[
-NÂˆB‚ˆ›Üˆ
-İš[™ÈÛÙHˆÛÙ\ÊHÂˆ[ØÚÓX]\šX[X]\šX[HX]\šX[ĞPÛÙK™Ù]
-ÛÙJNÂˆYˆ
-X]\šX[OH[
-HÂˆ™\İ[˜Y
-™]È™XÛÜ™™\ÜÛœÙJˆX]\šX[šYˆš\ÚX›QšY[Ê[Ù[KX]\šX[™šY[ÊBˆ
-JNÂˆBˆB‚ˆÑÑÑT‹š[™›Êˆ›[ØÚ×ÛX]\šX[Ü™XÛÜ™È[Ù[O^ßH™\]Y\İY^ßH›İĞÛİ[^ßH‹ˆ[Ù[K™Ù]Ù^J
-KˆÛÙ\ËœÚ^™J
-Kˆ™\İ[œÚ^™J
-Bˆ
-NÂˆ™]\›ˆ™\İ[ÂˆB‚ˆš]˜]H›ÛÛX[ˆX]Ú\Ê[ØÚÓX]\šX[X]\šX[İš[™ÈÙ^]ÛÜ™
-HÂˆYˆ
-Ù^]ÛÜ™š\Ñ[\J
-JHÂˆ™]\›ˆ˜[ÙNÂˆBˆ™]\›ˆX]\šX[˜ÛÙKÓİÙ\Ø\ÙJØØ[K”“ÓÕ
-K˜ÛÛZ[œÊÙ^]ÛÜ™
-BˆX]\šX[›˜[YKÓİÙ\Ø\ÙJØØ[K”“ÓÕ
-K˜ÛÛZ[œÊÙ^]ÛÜ™
-Bˆİš[™Õ˜[YJX]\šX[™šY[Ë™Ù]
-‘”ÜXÚYšXØ][ÛˆŠJBˆÓİÙ\Ø\ÙJØØ[K”“ÓÕ
-Bˆ˜ÛÛZ[œÊÙ^]ÛÜ™
-NÂˆB‚ˆš]˜]HX\İš[™ËØš™Xİˆš\ÚX›QšY[Êˆ[Ù[QYš[š][Ûˆ[Ù[KˆX\İš[™ËØš™XİˆÛİ\˜ÙBˆ
-HÂˆX\İš[™ËØš™Xİˆ™\İ[H™]È[šÙY\ÚX\İš[™ËØš™XİŠ
-NÂˆ›Üˆ
-šY[Yš[š][ÛˆšY[ˆ[Ù[K™Ù]šY[Ê
-JHÂˆ™\İ[œ]
-šY[™Ù]Ù^J
-KÛİ\˜ÙK™Ù]
-šY[™Ù]Ù^J
-JJNÂˆBˆ™]\›ˆ™\İ[ÂˆB‚ˆš]˜]Hİš[™Èİš[™Õ˜[YJØš™Xİ˜[YJHÂˆ™]\›ˆ˜[YHOH[Èˆˆˆİš[™Ë˜[YSÙŠ˜[YJNÂˆB‚ˆš]˜]H\İ[ØÚÓX]\šX[ˆÜ™X]SX]\šX[Ê
-HÂˆ\İ[ØÚÓX]\šX[ˆ™\İ[H™]È\œ˜^S\İ[ØÚÓX]\šX[Š
-NÂˆ™\İ[˜Y
-X]\šX[
-ˆŒLH‹ˆŒLLLLLH‹ˆ–L:l y§.¹¨$z! ¹abyki¹î©9îí:h¡9­n9¥¦H‹ˆ¹è¬ùî©9îí‹¹c§ù§d9¥¦H‹ºh¡9­n9¥¦yn¤È‹–L‹“UÈ‹LÎÌÍŒQÍÌÈ‹ˆ–L‹È‹ÓTËPÔLÌH‹H‹ŒH‹¹nlù¥®yìlÈ‹–H‹ˆ‹ˆ’yg¢Ì¹ìnÌÒËMÌ‹–H‹–H‹¹.îùiç:#àH‹–H‹“ˆ‹¹nlù¥®yìlÈ‹ˆ¹c§ù§d9¥¦zaáú-+yå,ú+íÈ‹ŒH‹Œ‹¹c§ù§d9¥¦zaáú-+y.+H‹¹a¤¹­múe"È‹ŒH‹ˆ“ˆ‹–H‹ºnæ:+©9¥íºeí9ìîù¥l‹ºnæ:+©:-'ú#mùìîù¥l‚ˆ
-JNÂˆ™\İ[˜Y
-X]\šX[
-ˆŒLˆ‹ˆŒLLLLLˆ‹ˆ¹.+y®*yfî¹c%‘M9ã«ù¬)ù¨$z! ¹ã®ùä ùî©9îí9îáùâjzh¡9­n9¥¦H‹ˆ¹ã®ùä ùî©9îí‹¹c§ù§d9¥¦H‹ºh¡9­n9¥¦yn¤È‹‘M‹“UÈ‹ˆ‹ˆ‘M‹È‹ÓTËPÔLÌ‹H‹ŒH‹¹nlù¥®yìlÈ‹–H‹‘TÍÎÑM‹ˆŒÍyg¢Ì¹ìnÌNL9î©È‹–H‹–H‹¹d-9ïì9ok‹–H‹“ˆ‹¹nlù¥®yìlÈ‹ˆ¹c§ù§d9¥¦zaáú-+yå,ú+íÈ‹ŒH‹Œ‹¹c§ù§d9¥¦zaáú-+y.+H‹¹a¤¹­múe"È‹ŒH‹ˆ“ˆ‹–H‹ºnæ:+©9¥íºeí9ìîù¥l‹ºnæ:+©:-'ú#mùìîù¥l‚ˆ
-JNÂˆ™\İ[˜Y
-X]\šX[
-ˆŒLÈ‹ˆŒLLLLLÈ‹ˆ“ŒŒ9/c¹®*yoêú`'ùfî¹c%¹ª(yamúh¡9­n9¥¦{ï":%¡;ï"H‹ˆ¹è¬ùî©9îí‹¹c§ù§d9¥¦z/¡y¥¦H‹ºh¡9­n9¥¦yn¤È‹“ŒŒ‹“UÈ‹ˆ‹ˆ“ŒŒ‹È‹¹.-9¥íº)á:# Ğˆ‹H‹ŒH‹¹nlù¥®yìlÈ‹–H‹ˆ‹ˆ’yg¢ÌyìnĞ¹î©È‹–H‹–H‹¹a¤¹­múe"È‹–H‹“ˆ‹¹nlù¥®yìlÈ‹ˆ¹c§ù§d9¥¦zaáú-+yå,ú+íÈ‹ŒH‹Œ‹¹¨!ùaáºaáú-+yå,ú+íÈ‹¹a¤¹­múe"È‹ŒH‹ˆ“ˆ‹–H‹ºnæ:+©9¥íºeí9ìîù¥l‹ºnæ:+©:-'ú#mùìîù¥l‚ˆ
-JNÂˆ™\İ[˜Y
-X]\šX[
-ˆŒL‹ˆŒLLLLL‹ˆ“ŒŒ9/c¹®*yoêú`'ùfî¹c%¹ª(yamúh¡9­n9¥¦{ï"9c¦»ï"H‹ˆ¹è¬ùî©9îí‹¹c§ù§d9¥¦z/¡y¥¦H‹ºh¡9­n9¥¦yn¤È‹“ŒŒ‹“UÈ‹ˆ‹ˆ“ŒŒ‹È‹¹.-9¥íº)á:# Ğˆ‹H‹ŒH‹¹nlù¥®yìlÈ‹–H‹ˆ‹ˆ’yg¢ÌyìnĞ¹î©È‹–H‹–H‹¹a¤¹­múe"È‹–H‹“ˆ‹¹nlù¥®yìlÈ‹ˆ¹c§ù§d9¥¦zaáú-+yå,ú+íÈ‹ŒH‹Œ‹¹¨!ùaáºaáú-+yå,ú+íÈ‹¹a¤¹­múe"È‹ŒH‹ˆ“ˆ‹–H‹ºnæ:+©9¥íºeí9ìîù¥l‹ºnæ:+©:-'ú#mùìîù¥l‚ˆ
-JNÂˆ™\İ[˜Y
-X]\šX[
-ˆŒLH‹ˆŒLLLLLH‹ˆ¹è¬ùî©9îí9nl¹îáùâjH‹ˆ¹è¬ùî©9îí‹¹c§ù§d9¥¦H‹¹n.9®*y..ú/¡y¥¦yn¤È‹‘ÕÌÌLˆ‹“UÈ‹ˆ‹ˆ‘ÕÌÌLˆ‹È‹”KÕÕKLŒŒˆ‹H‹ŒH‹¹nlù¥®yìlÈ‹–H‹ˆ‹ˆˆ‹“ˆ‹–H‹¹.îùiç:#àH‹–H‹“ˆ‹¹nlù¥®yìlÈ‹ˆ¹c§ù§d9¥¦zaáú-+yå,ú+íÈ‹ŒH‹Œ‹¹c§ù§d9¥¦zaáú-+y.+H‹¹a¤¹­múe"È‹ŒH‹ˆ“ˆ‹–H‹ºnæ:+©9¥íºeí9ìîù¥l‹ºnæ:+©:-'ú#mùìîù¥l‚ˆ
-JNÂˆ™\İ[˜Y
-X]\šX[
-ˆŒLˆ‹ˆŒLLLLLˆ‹ˆºjæ9®*yfî¹c%¹g¢úh¡9­n9¥¦H‹ˆ¹è¬ùî©9îí‹¹c§ù§d9¥¦z/¡y¥¦H‹ºh¡9­n9¥¦yn¤È‹’ÔP–ŒÈ‹“UÈ‹ˆ‹ˆ’ÔP–ŒÈ‹È‹’ˆÍÌÍ‹LŒ‹H‹ŒH‹¹nlù¥®yìlÈ‹“ˆ‹ˆ‹ˆˆ‹–H‹–H‹¹d-9ïì9ok‹–H‹“ˆ‹¹nlù¥®yìlÈ‹ˆ¹c§ù§d9¥¦zaáú-+yå,ú+íÈ‹ŒH‹Œ‹¹c§ù§d9¥¦zaáú-+y.+H‹¹a¤¹­múe"È‹ŒH‹ˆ“ˆ‹–H‹ºnæ:+©9¥íºeí9ìîù¥l‹ºnæ:+©:-'ú#mùìîù¥l‚ˆ
-JNÂˆ™\İ[˜Y
-X]\šX[
-ˆŒLÈ‹ˆŒLLLLLÈ‹ˆ¹è¬ùî©9îíÌ9î©ùîáùâjzh¡9­n9¥¦H‹ˆ¹è¬ùî©9îí‹¹c§ù§d9¥¦H‹ºh¡9­n9¥¦yn¤È‹•Ì‹“UÈ‹ˆ‹ˆ•Ì‹È‹’‹LÌÌH‹H‹ŒH‹¹nlù¥®yìlÈ‹“ˆ‹ˆ‹ˆˆ‹“ˆ‹“ˆ‹¹kfzo¦y®+È‹“ˆ‹“ˆ‹¹nlù¥®yìlÈ‹ˆ¹c§ù§d9¥¦zaáú-+yå,ú+íÈ‹ŒH‹Œ‹¹c§ù§d9¥¦zaáú-+y.+H‹¹§c¹¦#ˆ‹ŒH‹ˆ“ˆ‹–H‹ºnæ:+©9¥íºeí9ìîù¥l‹ºnæ:+©:-'ú#mùìîù¥l‚ˆ
-JNÂˆ™\İ[˜Y
-X]\šX[
-ˆŒL‹ˆŒLLLLL‹ˆ¹è¬ùî©9îí9î©ùceyd$yn)ºh¡9­n9¥¦H‹ˆ¹è¬ùî©9îí‹¹c§ù§d9¥¦H‹ºh¡9­n9¥¦yn¤È‹•‹“UÈ‹ˆ‹ˆ•‹È‹’‹LÌNLÈ‹H‹ŒH‹¹nlù¥®yìlÈ‹“ˆ‹ˆ‹ˆˆ‹“ˆ‹“ˆ‹¹kfzo¦y®+È‹“ˆ‹“ˆ‹¹nlù¥®yìlÈ‹ˆ¹c§ù§d9¥¦zaáú-+yå,ú+íÈ‹ŒH‹Œ‹¹c§ù§d9¥¦zaáú-+y.+H‹¹§c¹¦#ˆ‹ŒH‹ˆ“ˆ‹–H‹ºnæ:+©9¥íºeí9ìîù¥l‹ºnæ:+©:-'ú#mùìîù¥l‚ˆ
-JNÂˆ™]\›ˆ™\İ[ÂˆB‚ˆš]˜]H[ØÚÓX]\šX[X]\šX[
-ˆİš[™ÈYˆİš[™ÈÛÙKˆİš[™È˜[YKˆİš[™ÈÜ›İ\ˆİš[™ÈØ]YÛÜKˆİš[™ÈİØÚËˆİš[™ÈÜXÚYšXØ][Û‹ˆİš[™ÈX[Y˜Xİ\™Tİ˜]YŞKˆİš[™È\›Ëˆİš[™Èœ˜[™›Ëˆİš[™ÈØİ[Y[İ]\Ëˆİš[™Èİ[™\™›Ëˆİš[™È›Ü˜šYİ]\Ëˆİš[™È\œÛ\ÜËˆİš[™È˜\ÙU[š]ˆİš[™È\ÙYˆİš[™È\]Z]˜[[\›Ëˆİš[™È[Ù[]™[ˆİš[™È[ÛSX[˜YÙYˆİš[™ÈÙ\YšXØ]T™\]Z\™Yˆİš[™ÈÜ™X]Ü‹ˆİš[™È[”İØÚËˆİš[™ÈÛX[•\ˆİš[™È\˜Ú\ÙU[š]ˆİš[™È\˜Ú\ÙU\Kˆİš[™È[›š[™Ôİ˜]YŞKˆİš[™ÈÜ™\”ÛXŞKˆ[YÙ\ˆš^XY[YKˆ[YÙ\ˆ˜\“XY[YKˆİš[™È[‘Ü›İ\ˆİš[™È[›™\‹ˆİš[™È[“[ÙKˆ[YÙ\ˆØY™TİØÚËˆİš[™È[İÔ\[^Kˆİš[™È[İÔ\ZXYˆİš[™È[YQ˜XİÜ‹ˆİš[™È]Q˜XİÜ‚ˆ
-HÂˆX\İš[™ËØš™XİˆšY[ÈH™]È[šÙY\ÚX\İš[™ËØš™XİŠ
-NÂˆšY[Ëœ]
-‘“[X™\ˆ‹ÛÙJNÂˆšY[Ëœ]
-‘“˜[YH‹˜[YJNÂˆšY[Ëœ]
-‘“X]\šX[Ü›İ\‘“˜[YH‹Ü›İ\
-NÂˆšY[Ëœ]
-‘Ø]YÛÜRQ‘“˜[YH‹Ø]YÛÜJNÂˆšY[Ëœ]
-‘”İØÚÒY‘“˜[YH‹İØÚÊNÂˆšY[Ëœ]
-‘”ÜXÚYšXØ][Ûˆ‹ÜXÚYšXØ][ÛŠNÂˆšY[Ëœ]
-‘“Y™ÔÛXŞRY‘“˜[YH‹X[Y˜Xİ\™Tİ˜]YŞJNÂˆšY[Ëœ]
-‘—Şšš×ÚšX[š[È‹\›ÊNÂˆšY[Ëœ]
-‘—Şšš×ÜZZ[È‹œ˜[™›ÊNÂˆšY[Ëœ]
-‘‘Øİ[Y[İ]\È‹Øİ[Y[İ]\ÊNÂˆšY[Ëœ]
-‘—Şšš×ÙÙš‹İ[™\™›ÊNÂˆšY[Ëœ]
-‘‘›Ü˜šYİ]\È‹›Ü˜šYİ]\ÊNÂˆšY[Ëœ]
-‘‘\œÛÒQ‹\œÛ\ÜÊNÂˆšY[Ëœ]
-‘˜\ÙU[š]Y‘“˜[YH‹˜\ÙU[š]
-NÂˆšY[Ëœ]
-‘’\Õ\ÙY‹\ÙY
-NÂˆšY[Ëœ]
-‘—Şšš×Ùš‹\]Z]˜[[\›ÊNÂˆšY[Ëœ]
-‘—Şšš×ŞšH‹[Ù[]™[
-NÂˆšY[Ëœ]
-‘—Şšš×ÜÙ›[ÛYÛ‹[ÛSX[˜YÙY
-NÂˆšY[Ëœ]
-‘—Şšš×ÜÙYH‹Ù\YšXØ]T™\]Z\™Y
-NÂˆšY[Ëœ]
-‘Ü™X]Ü’Y‘“˜[YH‹Ü™X]ÜŠNÂˆšY[Ëœ]
-‘—Şšš×ÜÙœšÈ‹[”İØÚÊNÂˆšY[Ëœ]
-‘—Şšš×ÜÙXÈ‹ÛX[•\
-NÂˆšY[Ëœ]
-‘”\˜Ú\ÙU[š]Y‘“˜[YH‹\˜Ú\ÙU[š]
-NÂˆšY[Ëœ]
-‘”Ğš[\RY‘“˜[YH‹\˜Ú\ÙU\JNÂˆšY[Ëœ]
-‘”[›š[™Ôİ˜]YŞH‹[›š[™Ôİ˜]YŞJNÂˆšY[Ëœ]
-‘“Ü™\”ÛXŞH‹Ü™\”ÛXŞJNÂˆšY[Ëœ]
-‘‘š^XY[YH‹š^XY[YJNÂˆšY[Ëœ]
-‘•˜\“XY[YH‹˜\“XY[YJNÂˆšY[Ëœ]
-‘”[‘Ü›İ\Y‘“˜[YH‹[‘Ü›İ\
-NÂˆšY[Ëœ]
-‘”[›™\’Q‘“˜[YH‹[›™\ŠNÂˆšY[Ëœ]
-‘”[“[ÙH‹[“[ÙJNÂˆšY[Ëœ]
-‘”ØY™TİØÚÈ‹ØY™TİØÚÊNÂˆšY[Ëœ]
-‘[İÔ\[^H‹[İÔ\[^JNÂˆšY[Ëœ]
-‘[İÔ\ZXY‹[İÔ\ZXY
-NÂˆšY[Ëœ]
-‘•[YQ˜XİÜ’Y‘“˜[YH‹[YQ˜XİÜŠNÂˆšY[Ëœ]
-‘”]Q˜XİÜ’Y‘“˜[YH‹]Q˜XİÜŠNÂˆ™]\›ˆ™]È[ØÚÓX]\šX[
-YÛÙK˜[YKšY[ÊNÂˆB‚ˆš]˜]Hİ]XÈÛ\ÜÈ[ØÚÓX]\šX[Â‚ˆš]˜]Hš[˜[İš[™ÈYÂˆš]˜]Hš[˜[İš[™ÈÛÙNÂˆš]˜]Hš[˜[İš[™È˜[YNÂˆš]˜]Hš[˜[X\İš[™ËØš™XİˆšY[ÎÂ‚ˆš]˜]H[ØÚÓX]\šX[
-ˆİš[™ÈYˆİš[™ÈÛÙKˆİš[™È˜[YKˆX\İš[™ËØš™XİˆšY[Âˆ
-HÂˆ\ËšYHYÂˆ\Ë˜ÛÙHHÛÙNÂˆ\Ë›˜[YHH˜[YNÂˆ\Ë™šY[ÈHšY[ÎÂˆBˆBŸB
+    private final QueryCache queryCache;
+
+    public FieldValidationService(
+            KingdeeGateway gateway,
+            FieldCapabilityRegistry registry,
+            QueryCache queryCache
+    ) {
+        this.gateway = gateway;
+        this.registry = registry;
+        this.queryCache = queryCache;
+    }
+
+    public FieldValidationResponse validate(ModuleDefinition module) {
+        AtomicInteger probeCount = new AtomicInteger();
+        List<String> configuredFields = configuredFields(module);
+        List<String> coreFields = coreFields(module);
+        List<String> fullQuery = unique(coreFields, configuredFields);
+
+        try {
+            probe(module, fullQuery, probeCount);
+            FieldCapabilitySnapshot snapshot = registry.update(
+                    module,
+                    configuredFields,
+                    new ArrayList<String>()
+            );
+            queryCache.clearAll();
+            return new FieldValidationResponse(snapshot, probeCount.get());
+        } catch (KingdeeFieldException fullQueryFailure) {
+            LOGGER.warn(
+                    "field_validation_full_query_failed module={} fieldCount={} fallback=binary_split",
+                    module.getKey(),
+                    configuredFields.size()
+            );
+        }
+
+        try {
+            probe(module, coreFields, probeCount);
+        } catch (KingdeeFieldException exception) {
+            throw new KingdeeFieldException(
+                    "é‡‘è¶æ ¸å¿ƒå­—æ®µæ ¡éªŒå¤±è´¥ï¼Œè¯·æ£€æŸ¥å†…éƒ¨IDã€ç‰©æ–™ç¼–ç å’Œç‰©æ–™åç§°å­—æ®µé…ç½®",
+                    exception
+            );
+        }
+
+        Set<String> configured = new LinkedHashSet<String>(configuredFields);
+        Set<String> valid = new LinkedHashSet<String>();
+        Set<String> invalid = new LinkedHashSet<String>();
+        for (String core : coreFields) {
+            if (configured.contains(core)) {
+                valid.add(core);
+            }
+        }
+
+        List<String> optionalFields = new ArrayList<String>();
+        for (String field : configuredFields) {
+            if (!coreFields.contains(field)) {
+                optionalFields.add(field);
+            }
+        }
+        validateKnownFailingGroup(
+                module,
+                coreFields,
+                optionalFields,
+                valid,
+                invalid,
+                probeCount
+        );
+
+        List<String> orderedValid = ordered(configuredFields, valid);
+        List<String> orderedInvalid = ordered(configuredFields, invalid);
+
+        try {
+            probe(module, unique(coreFields, orderedValid), probeCount);
+        } catch (KingdeeFieldException exception) {
+            throw new KingdeeFieldException(
+                    "å­—æ®µç»„åˆæ ¡éªŒå¤±è´¥ï¼Œæ— æ³•å®‰å…¨ç”Ÿæˆå¯ç”¨å­—æ®µæ¸…å•ï¼Œè¯·æŸ¥çœ‹é‡‘è¶è¿”å›ä¿¡æ¯",
+                    exception
+            );
+        }
+
+        FieldCapabilitySnapshot snapshot = registry.update(
+                module,
+                orderedValid,
+                orderedInvalid
+        );
+        queryCache.clearAll();
+        LOGGER.info(
+                "field_validation_completed module={} validCount={} invalidCount={} probeCount={}",
+                module.getKey(),
+                orderedValid.size(),
+                orderedInvalid.size(),
+                probeCount.get()
+        );
+        return new FieldValidationResponse(snapshot, probeCount.get());
+    }
+
+    private void validateKnownFailingGroup(
+            ModuleDefinition module,
+            List<String> coreFields,
+            List<String> group,
+            Set<String> valid,
+            Set<String> invalid,
+            AtomicInteger probeCount
+    ) {
+        if (group.isEmpty()) {
+            return;
+        }
+        if (group.size() == 1) {
+            invalid.add(group.get(0));
+            return;
+        }
+
+        int middle = group.size() / 2;
+        validateGroup(
+                module,
+                coreFields,
+                new ArrayList<String>(group.subList(0, middle)),
+                valid,
+                invalid,
+                probeCount
+        );
+        validateGroup(
+                module,
+                coreFields,
+                new ArrayList<String>(group.subList(middle, group.size())),
+                valid,
+                invalid,
+                probeCount
+        );
+    }
+
+    private void validateGroup(
+            ModuleDefinition module,
+            List<String> coreFields,
+            List<String> group,
+            Set<String> valid,
+            Set<String> invalid,
+            AtomicInteger probeCount
+    ) {
+        try {
+            probe(module, unique(coreFields, group), probeCount);
+            valid.addAll(group);
+        } catch (KingdeeFieldException exception) {
+            validateKnownFailingGroup(
+                    module,
+                    coreFields,
+                    group,
+                    valid,
+                    invalid,
+                    probeCount
+            );
+        }
+    }
+
+    private void probe(
+            ModuleDefinition module,
+            List<String> fieldKeys,
+            AtomicInteger probeCount
+    ) {
+        probeCount.incrementAndGet();
+        gateway.executeBillQuery(module, fieldKeys, "", 1);
+    }
+
+    private List<String> configuredFields(ModuleDefinition module) {
+        List<String> result = new ArrayList<String>();
+        for (FieldDefinition field : module.getFields()) {
+            if (!result.contains(field.getKey())) {
+                result.add(field.getKey());
+            }
+        }
+        return result;
+    }
+
+    private List<String> coreFields(ModuleDefinition module) {
+        List<String> result = new ArrayList<String>();
+        result.add(module.getIdField());
+        if (!result.contains(module.getCodeField())) {
+            result.add(module.getCodeField());
+        }
+        if (!result.contains(module.getNameField())) {
+            result.add(module.getNameField());
+        }
+        return result;
+    }
+
+    private List<String> unique(List<String> first, List<String> second) {
+        Set<String> result = new LinkedHashSet<String>();
+        result.addAll(first);
+        result.addAll(second);
+        return new ArrayList<String>(result);
+    }
+
+    private List<String> ordered(List<String> source, Set<String> selected) {
+        List<String> result = new ArrayList<String>();
+        for (String field : source) {
+            if (selected.contains(field)) {
+                result.add(field);
+            }
+        }
+        return result;
+    }
+}
