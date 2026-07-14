@@ -39,6 +39,7 @@ public class SdkKingdeeGateway implements KingdeeGateway {
 
     private final KingdeeClientFactory clientFactory;
     private final Gson gson;
+    private final BillQueryResponseParser responseParser;
     private final Semaphore requestPermits;
     private final long acquireTimeoutMillis;
     private final CircuitBreaker circuitBreaker;
@@ -46,6 +47,7 @@ public class SdkKingdeeGateway implements KingdeeGateway {
     public SdkKingdeeGateway(
             KingdeeClientFactory clientFactory,
             Gson gson,
+            BillQueryResponseParser responseParser,
             @Value("${kingdee.client.max-concurrent-requests:8}") int maxConcurrentRequests,
             @Value("${kingdee.client.acquire-timeout-millis:500}") long acquireTimeoutMillis,
             @Value("${kingdee.circuit-breaker.failure-rate-threshold:50}")
@@ -65,6 +67,7 @@ public class SdkKingdeeGateway implements KingdeeGateway {
         }
         this.clientFactory = clientFactory;
         this.gson = gson;
+        this.responseParser = responseParser;
         this.requestPermits = new Semaphore(maxConcurrentRequests, true);
         this.acquireTimeoutMillis = acquireTimeoutMillis;
         this.circuitBreaker = CircuitBreaker.of(
@@ -126,14 +129,15 @@ public class SdkKingdeeGateway implements KingdeeGateway {
 
         long startedAt = System.currentTimeMillis();
         try {
-            List<List<Object>> rows = executeProtected(
-                    new CheckedSupplier<List<List<Object>>>() {
+            String responseJson = executeProtected(
+                    new CheckedSupplier<String>() {
                 @Override
-                public List<List<Object>> get() throws Exception {
+                public String get() throws Exception {
                     K3CloudApi client = clientFactory.createClient();
-                    return client.executeBillQuery(gson.toJson(query));
+                    return client.executeBillQueryJson(gson.toJson(query));
                 }
             }, "调用金蝶查询接口失败，请联系管理员查看后端日志");
+            List<List<Object>> rows = responseParser.parse(responseJson, fieldKeys);
             if (rows == null) {
                 rows = new ArrayList<List<Object>>();
             }

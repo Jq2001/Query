@@ -15,7 +15,7 @@ class FilterExpressionBuilderTest {
             new ModuleDefinition(
                     "materials",
                     "物料",
-                    "BD_Material",
+                    "BD_MATERIAL",
                     "FMATERIALID",
                     "FNumber",
                     "FName",

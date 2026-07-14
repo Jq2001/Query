@@ -35,7 +35,7 @@ kingdee:
   modules:
     - key: materials
       label: 物料
-      form-id: BD_Material
+      form-id: BD_MATERIAL
       id-field: FMATERIALID
       code-field: FNumber
       name-field: FName
@@ -85,7 +85,7 @@ kingdee:
         - key: FBaseUnitId.FName
           label: 基本单位
           type: text
-        - key: FIsUsed
+        - key: FRefStatus
           label: 已使用
           type: boolean
         - key: F_zjk_dxjh
@@ -97,8 +97,8 @@ kingdee:
         - key: F_zjk_sfzmomgl
           label: 是否在MOM管理
           type: boolean
-        - key: F_zjk_sfyfy
-          label: 是否需要验/转开合格证
+        - key: F_zjk_sfxyfy
+          label: 是否需复验/转开合格证
           type: boolean
         - key: FCreatorId.FName
           label: 创建人
@@ -107,7 +107,7 @@ kingdee:
           label: 是否入库
           type: boolean
         - key: F_zjk_sfyc
-          label: 是否清理
+          label: 是否待清理
           type: boolean
         - key: FPurchaseUnitId.FName
           label: 采购单位
@@ -130,14 +130,14 @@ kingdee:
         - key: FPlanGroupId.FName
           label: 计划组
           type: text
-        - key: FPlannerID.FName
+        - key: FPlanerID.FName
           label: 计划员
           type: text
         - key: FPlanMode
           label: 计划模式
           type: planMode
         - key: FSafeStock
-          label: 安全库存
+          label: 安全库存（基本单位）
           type: number
         - key: FAllowPartDelay
           label: 预计入库允许部分延后
@@ -146,7 +146,7 @@ kingdee:
           label: 预计入库允许部分提前
           type: boolean
         - key: FTimeFactorId.FName
-          label: 时间跨度系数
+          label: 时间紧迫系数
           type: text
         - key: FQtyFactorId.FName
           label: 数量负荷系数

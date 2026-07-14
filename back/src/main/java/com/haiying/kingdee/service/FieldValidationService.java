@@ -38,7 +38,7 @@ public class FieldValidationService {
         this.queryCache = queryCache;
     }
 
-    public FieldValidationResponse validate(ModuleDefinition module) {
+    public synchronized FieldValidationResponse validate(ModuleDefinition module) {
         AtomicInteger probeCount = new AtomicInteger();
         List<String> configuredFields = configuredFields(module);
         List<String> coreFields = coreFields(module);
