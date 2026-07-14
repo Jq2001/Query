@@ -2,6 +2,7 @@ package com.haiying.kingdee.service;
 
 import com.haiying.kingdee.dto.RecordResponse;
 import com.haiying.kingdee.dto.SuggestionResponse;
+import com.haiying.kingdee.exception.KingdeeFieldException;
 import com.haiying.kingdee.gateway.KingdeeGateway;
 import com.haiying.kingdee.module.FieldDefinition;
 import com.haiying.kingdee.module.ModuleDefinition;
@@ -28,10 +29,12 @@ public class KingdeeQueryService implements QueryService {
 
     private final KingdeeGateway gateway;
     private final FieldCapabilityRegistry capabilityRegistry;
+    private final FieldValidationService fieldValidationService;
     private final MaterialCodeNormalizer codeNormalizer;
     private final QueryCache queryCache;
     private final long authenticationCacheMillis;
     private final Object authenticationLock = new Object();
+    private final Object fieldValidationLock = new Object();
 
     private volatile Boolean lastAuthenticationResult;
     private volatile long lastAuthenticationAt;
@@ -39,6 +42,7 @@ public class KingdeeQueryService implements QueryService {
     public KingdeeQueryService(
             KingdeeGateway gateway,
             FieldCapabilityRegistry capabilityRegistry,
+            FieldValidationService fieldValidationService,
             MaterialCodeNormalizer codeNormalizer,
             QueryCache queryCache,
             @Value("${kingdee.health.authentication-cache-seconds:30}")
@@ -49,6 +53,7 @@ public class KingdeeQueryService implements QueryService {
         }
         this.gateway = gateway;
         this.capabilityRegistry = capabilityRegistry;
+        this.fieldValidationService = fieldValidationService;
         this.codeNormalizer = codeNormalizer;
         this.queryCache = queryCache;
         this.authenticationCacheMillis = authenticationCacheSeconds * 1000L;
@@ -151,20 +156,34 @@ public class KingdeeQueryService implements QueryService {
         }
 
         if (!missingCodes.isEmpty()) {
-            List<String> fieldKeys = new ArrayList<String>();
-            fieldKeys.add(module.getIdField());
-            for (FieldDefinition field : capabilityRegistry.getQueryableFields(module)) {
-                if (!fieldKeys.contains(field.getKey())) {
-                    fieldKeys.add(field.getKey());
+            List<String> fieldKeys = detailFieldKeys(module);
+            List<List<Object>> rows;
+            String effectiveCapabilityVersion = capabilityVersion;
+            try {
+                rows = queryMissingRecords(module, missingCodes, fieldKeys);
+            } catch (KingdeeFieldException fieldException) {
+                synchronized (fieldValidationLock) {
+                    String currentVersion = capabilityRegistry.getCapabilityVersion(module);
+                    if (capabilityVersion.equals(currentVersion)) {
+                        LOGGER.warn(
+                                "material_field_validation_triggered module={} fieldCount={} reason=field_query_failed",
+                                module.getKey(),
+                                fieldKeys.size()
+                        );
+                        fieldValidationService.validate(module);
+                    }
                 }
+                effectiveCapabilityVersion =
+                        capabilityRegistry.getCapabilityVersion(module);
+                fieldKeys = detailFieldKeys(module);
+                rows = queryMissingRecords(module, missingCodes, fieldKeys);
+                LOGGER.info(
+                        "material_query_retried module={} fieldCount={} rowCount={}",
+                        module.getKey(),
+                        fieldKeys.size(),
+                        rows.size()
+                );
             }
-
-            List<List<Object>> rows = gateway.executeBillQuery(
-                    module,
-                    fieldKeys,
-                    FilterExpressionBuilder.businessCodes(module, missingCodes),
-                    missingCodes.size()
-            );
             List<RecordResponse> queried = toRecordResponses(module, fieldKeys, rows);
             for (RecordResponse record : queried) {
                 String code = stringValue(record.getFields().get(module.getCodeField()));
@@ -172,7 +191,7 @@ public class KingdeeQueryService implements QueryService {
                     recordsByCode.put(code, record);
                     queryCache.putRecord(
                             module.getKey(),
-                            capabilityVersion,
+                            effectiveCapabilityVersion,
                             code,
                             record
                     );
@@ -197,6 +216,30 @@ public class KingdeeQueryService implements QueryService {
                 result.size()
         );
         return result;
+    }
+
+    private List<String> detailFieldKeys(ModuleDefinition module) {
+        List<String> fieldKeys = new ArrayList<String>();
+        fieldKeys.add(module.getIdField());
+        for (FieldDefinition field : capabilityRegistry.getQueryableFields(module)) {
+            if (!fieldKeys.contains(field.getKey())) {
+                fieldKeys.add(field.getKey());
+            }
+        }
+        return fieldKeys;
+    }
+
+    private List<List<Object>> queryMissingRecords(
+            ModuleDefinition module,
+            List<String> missingCodes,
+            List<String> fieldKeys
+    ) {
+        return gateway.executeBillQuery(
+                module,
+                fieldKeys,
+                FilterExpressionBuilder.businessCodes(module, missingCodes),
+                missingCodes.size()
+        );
     }
 
     private List<RecordResponse> toRecordResponses(

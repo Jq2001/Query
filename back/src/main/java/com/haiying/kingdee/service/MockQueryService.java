@@ -263,11 +263,11 @@ public class MockQueryService implements QueryService {
         fields.put("FForbidStatus", forbidStatus);
         fields.put("FErpClsID", erpClass);
         fields.put("FBaseUnitId.FName", baseUnit);
-        fields.put("FIsUsed", used);
+        fields.put("FRefStatus", used);
         fields.put("F_zjk_dxjh", equivalentPartNo);
         fields.put("F_zjk_xlji", modelLevel);
         fields.put("F_zjk_sfzmomgl", momManaged);
-        fields.put("F_zjk_sfyfy", certificateRequired);
+        fields.put("F_zjk_sfxyfy", certificateRequired);
         fields.put("FCreatorId.FName", creator);
         fields.put("F_zjk_sfrk", inStock);
         fields.put("F_zjk_sfyc", cleanUp);
@@ -278,7 +278,7 @@ public class MockQueryService implements QueryService {
         fields.put("FFixLeadTime", fixLeadTime);
         fields.put("FVarLeadTime", varLeadTime);
         fields.put("FPlanGroupId.FName", planGroup);
-        fields.put("FPlannerID.FName", planner);
+        fields.put("FPlanerID.FName", planner);
         fields.put("FPlanMode", planMode);
         fields.put("FSafeStock", safeStock);
         fields.put("FAllowPartDelay", allowPartDelay);

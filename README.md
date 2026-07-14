@@ -18,7 +18,7 @@ kingdee-query-console/
 
 ## 当前功能
 
-- 只保留物料模块，金蝶表单对象为 `BD_Material`
+- 只保留物料模块，金蝶表单对象为 `BD_MATERIAL`
 - 输入物料编码或名称关键字时，通过金蝶 WebAPI 做模糊推荐
 - 推荐接口只查询内部 ID、物料编码、物料名称，最多返回 10 条
 - 点击“查询并填充”后，物料其他字段会直接填充到当前表格行
@@ -42,7 +42,7 @@ kingdee:
   modules:
     - key: materials
       label: 物料
-      form-id: BD_Material
+      form-id: BD_MATERIAL
       id-field: FMATERIALID
       code-field: FNumber
       name-field: FName
@@ -71,8 +71,8 @@ kingdee:
 典型日志格式：
 
 ```text
-kingdee_execute_success formId=BD_Material fieldCount=36 limit=3 rowCount=3 durationMs=680 filter="..." fieldKeys="..."
-kingdee_execute_failed formId=BD_Material fieldCount=36 limit=3 durationMs=520 reason=...
+kingdee_execute_success formId=BD_MATERIAL fieldCount=36 limit=3 rowCount=3 durationMs=680 filter="..." fieldKeys="..."
+kingdee_execute_failed formId=BD_MATERIAL fieldCount=36 limit=3 durationMs=520 reason=...
 ```
 
 注意：日志不会输出金蝶 AppSecret。
@@ -279,9 +279,9 @@ kingdee:
 - 金蝶并发达到上限后快速返回 `KINGDEE_BUSY`，不会无限堆积线程。
 - `/api/health` 的金蝶鉴权结果默认缓存 30 秒。
 
-### 手动字段校验
+### 字段校验与按需自愈
 
-字段校验不会在普通用户查询或每次启动时自动执行。管理员在真实金蝶环境部署或修改字段配置后，手动调用：
+字段校验不会在程序启动时执行。管理员可以在真实金蝶环境部署或修改字段配置后主动调用：
 
 ```text
 POST /api/admin/modules/materials/field-validation
@@ -293,10 +293,12 @@ POST /api/admin/modules/materials/field-validation
 GET /api/admin/modules/materials/field-validation
 ```
 
-校验先尝试一次查询全部字段；失败后只针对字段错误进行二分拆分定位。网络、鉴权等错误会立即停止，不会被误判成字段错误。结果保存到：
+校验先尝试一次查询全部字段；失败后只针对字段错误进行二分拆分定位。网络、鉴权等错误会立即停止，不会被误判成字段错误。若管理员尚未主动校验，明细查询第一次遇到“字段不存在”时也会自动触发同一套校验，去掉无效字段并重试当前查询。并发请求只允许一个校验过程执行。
+
+结果保存到：
 
 ```text
-back/config/field-capabilities.json
+config/field-capabilities.json
 ```
 
-普通查询只使用校验通过的字段，不再逐字段降级调用金蝶。字段配置发生变化时，原校验结果因指纹不一致会自动失效，需要管理员重新校验。
+后续查询只使用校验通过的字段，不会每次重复探测。字段配置发生变化时，原校验结果因指纹不一致会自动失效；管理员可以重新校验，也可以由下一次字段错误触发按需校验。
