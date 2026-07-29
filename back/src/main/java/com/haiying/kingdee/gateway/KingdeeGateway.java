@@ -14,4 +14,17 @@ public interface KingdeeGateway {
             String filterString,
             int limit
     );
+
+    default List<List<Object>> executeBillQuery(
+            ModuleDefinition module,
+            List<String> fieldKeys,
+            String filterString,
+            int startRow,
+            int limit
+    ) {
+        if (startRow != 0) {
+            throw new UnsupportedOperationException("当前金蝶查询实现不支持分页");
+        }
+        return executeBillQuery(module, fieldKeys, filterString, limit);
+    }
 }

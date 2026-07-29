@@ -7,13 +7,11 @@ import {
   useState,
 } from "react";
 import {
-  CaretDown,
   Info,
-  Question,
   SpinnerGap,
-  User,
 } from "@phosphor-icons/react";
 import { getHealth, getModules, getRecords } from "./api.js";
+import { ChatWorkspace } from "./components/ChatWorkspace.jsx";
 import { SearchComposer } from "./components/SearchComposer.jsx";
 
 const DEFAULT_MAX_ROWS = 200;
@@ -155,6 +153,7 @@ function describeQueryError(error) {
 }
 
 export function App() {
+  const [activeView, setActiveView] = useState("chat");
   const [modules, setModules] = useState([]);
   const [activeModuleKey, setActiveModuleKey] = useState("");
   const [rows, dispatchRows] = useReducer(rowsReducer, undefined, () => [
@@ -338,93 +337,107 @@ export function App() {
     [cancelActiveQuery],
   );
 
-  if (modulesLoading) {
-    return (
-      <main className="boot-state">
-        <SpinnerGap size={28} className="spin" aria-hidden="true" />
-        <span>正在连接查询服务…</span>
-      </main>
-    );
-  }
-
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="brand">物料信息查询台</div>
-        <div className="topbar-actions" aria-label="辅助信息">
-          <span><Question size={18} aria-hidden="true" />帮助</span>
-          <span>
-            <User size={18} aria-hidden="true" />集成用户
-            <CaretDown size={13} aria-hidden="true" />
-          </span>
-        </div>
-      </header>
-
-      <nav className="module-tabs" aria-label="数据模块">
-        {modules.map((module) => (
+      <header className="experience-header">
+        <nav className="experience-tabs" aria-label="查询方式">
           <button
             type="button"
-            className={module.key === activeModuleKey ? "active" : ""}
-            onClick={() => changeModule(module.key)}
-            key={module.key}
+            className={activeView === "chat" ? "active" : ""}
+            onClick={() => setActiveView("chat")}
           >
-            {module.label}
+            智能查询
           </button>
-        ))}
-      </nav>
+          <button
+            type="button"
+            className={activeView === "advanced" ? "active" : ""}
+            onClick={() => setActiveView("advanced")}
+          >
+            高级查询
+          </button>
+        </nav>
+      </header>
 
-      <main className="workspace">
-        <section className="query-section" aria-labelledby="query-title">
-          <div className="section-heading">
-            <div>
-              <h1 id="query-title">物料信息查询</h1>
-              <p>
-                输入完整物料编码可直接查询；输入编码或名称片段时，请从金蝶物料档案的模糊推荐中选择。
-              </p>
-            </div>
-          </div>
+      <div hidden={activeView !== "chat"}>
+        <ChatWorkspace />
+      </div>
 
-          {activeModule ? (
-            <SearchComposer
-              module={activeModule}
-              rows={rows}
-              maxRows={maxRows}
-              onRowChange={updateRow}
-              onAddRow={addRow}
-              onBatchAdd={addBatchRows}
-              onRemoveRow={removeRow}
-              onClear={clearRows}
-              onConfirm={confirmQuery}
-              onQueryRow={confirmQuery}
-              loading={queryState.loading}
-              queryingRowKey={queryState.rowKey}
-            />
-          ) : null}
+      {activeView === "advanced" ? (
+        modulesLoading ? (
+          <main className="boot-state embedded">
+            <SpinnerGap size={28} className="spin" aria-hidden="true" />
+            <span>正在连接查询服务…</span>
+          </main>
+        ) : (
+          <>
+          <nav className="module-tabs" aria-label="数据模块">
+            {modules.map((module) => (
+              <button
+                type="button"
+                className={module.key === activeModuleKey ? "active" : ""}
+                onClick={() => changeModule(module.key)}
+                key={module.key}
+              >
+                {module.label}
+              </button>
+            ))}
+          </nav>
 
-          <div className="query-note" role={pageError ? "alert" : "status"}>
-            <Info size={18} weight="fill" aria-hidden="true" />
-            <strong>
-              当前输入 {inputRowCount}/{maxRows} 个物料
-              {filledRowCount ? ` / 已填充 ${filledRowCount} 行` : ""}
-            </strong>
-            <span className="note-divider" aria-hidden="true" />
-            <span className={pageError ? "error-text" : ""}>
-              {pageError || "查询结果会直接写入当前表格对应行。"}
-            </span>
-            {queryState.loading ? (
-              <span className="query-progress">
-                <SpinnerGap size={18} className="spin" aria-hidden="true" />
-                查询中，请稍候…
-              </span>
-            ) : (
-              <span className={`connection-state ${connection.error ? "error" : ""}`}>
-                <span aria-hidden="true" />
-                {connection.label}
-              </span>
-            )}
-          </div>
-        </section>
-      </main>
+          <main className="workspace">
+            <section className="query-section" aria-labelledby="query-title">
+              <div className="section-heading">
+                <div>
+                  <h1 id="query-title">物料信息查询</h1>
+                  <p>
+                    输入完整物料编码可直接查询；输入编码或名称片段时，请从金蝶物料档案的模糊推荐中选择。
+                  </p>
+                </div>
+              </div>
+
+              {activeModule ? (
+                <SearchComposer
+                  module={activeModule}
+                  rows={rows}
+                  maxRows={maxRows}
+                  onRowChange={updateRow}
+                  onAddRow={addRow}
+                  onBatchAdd={addBatchRows}
+                  onRemoveRow={removeRow}
+                  onClear={clearRows}
+                  onConfirm={confirmQuery}
+                  onQueryRow={confirmQuery}
+                  loading={queryState.loading}
+                  queryingRowKey={queryState.rowKey}
+                />
+              ) : null}
+
+              <div className="query-note" role={pageError ? "alert" : "status"}>
+                <Info size={18} weight="fill" aria-hidden="true" />
+                <strong>
+                  当前输入 {inputRowCount}/{maxRows} 个物料
+                  {filledRowCount ? ` / 已填充 ${filledRowCount} 行` : ""}
+                </strong>
+                <span className="note-divider" aria-hidden="true" />
+                <span className={pageError ? "error-text" : ""}>
+                  {pageError || "查询结果会直接写入当前表格对应行。"}
+                </span>
+                {queryState.loading ? (
+                  <span className="query-progress">
+                    <SpinnerGap size={18} className="spin" aria-hidden="true" />
+                    查询中，请稍候…
+                  </span>
+                ) : (
+                  <span className={`connection-state ${connection.error ? "error" : ""}`}>
+                    <span aria-hidden="true" />
+                    {connection.label}
+                  </span>
+                )}
+              </div>
+            </section>
+          </main>
+          </>
+        )
+      ) : null}
     </div>
   );
 }

@@ -1,3 +1,7 @@
 kingdee:
   mock:
     enabled: true
+
+qwen:
+  mock:
+    enabled: true

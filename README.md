@@ -18,12 +18,60 @@ kingdee-query-console/
 
 ## 当前功能
 
+- 默认首页为 GPT 风格的“智能查询”，用户可以直接用自然语言查询物料
+- 支持按牌号、规范号、物料编码、名称、数据状态等 36 个已配置字段过滤
+- 未指定展示字段时，默认返回物料编码、名称、牌号、规范号和数据状态
+- 支持当前会话内连续追问；会话只保存在后端内存中，不使用数据库
+- 每次最多返回 50 条，存在后续数据时可以“加载更多”
+- 原物料录入表格保留为“高级查询”，聊天结果不会写入该表格
 - 只保留物料模块，金蝶表单对象为 `BD_MATERIAL`
 - 输入物料编码或名称关键字时，通过金蝶 WebAPI 做模糊推荐
 - 推荐接口只查询内部 ID、物料编码、物料名称，最多返回 10 条
 - 点击“查询并填充”后，物料其他字段会直接填充到当前表格行
 - 支持动态增加、删除查询行
 - 单次最多查询 200 条物料编码
+
+自然语言查询的完整能力、字段清单和示例提示词见：
+
+- `docs/自然语言查询功能与示例提示词.txt`
+- `docs/2026-07-29-功能整理.md`
+
+## 千问服务配置
+
+智能查询直接调用兼容 OpenAI `chat/completions` 协议的内网千问服务，不依赖 SQLBot，也不使用 Function Calling。千问只负责生成结构化查询计划，后端会再次执行字段白名单、运算符、条数和查询值校验，再转换为金蝶 `FilterString`。
+
+真实环境启动前，在同一个 PowerShell 窗口设置：
+
+```powershell
+$env:QWEN_BASE_URL='http://<内网千问地址>/api/v1/'
+$env:QWEN_API_KEY='<千问 API Key>'
+$env:QWEN_MODEL='qwen-main'
+```
+
+不要把真实 API Key 写入 `application.yml` 或提交到 Git。当前聊天会话默认 30 分钟无操作后自动失效，查询结果允许 20 秒短缓存；这些值可在 `application.yml` 的 `qwen.chat` 下调整。
+
+也可以在服务器本机通过 `http://127.0.0.1:5173` 打开页面，点击右上角“模型配置”，填写 API 地址、模型名称和 API Key。页面配置具有以下限制：
+
+- 只允许来自后端服务器回环地址的请求，内网其他电脑不能读取或修改。
+- 配置只保存在后端进程内存中，重启后恢复启动配置；存在 `qwen.properties` 时恢复该文件，否则回退到环境变量。
+- API Key 保存后不回显，不写入浏览器存储、配置文件或日志。
+- “测试连接”只访问千问 `/models`，用于校验地址、Key 和模型名称。
+
+聊天接口：
+
+```text
+POST   /api/chat/messages
+DELETE /api/chat/conversations/{conversationId}
+```
+
+在无法访问真实金蝶、但希望使用真实千问测试自然语言解析时，可以让金蝶保持模拟模式、单独启用真实千问：
+
+```powershell
+cd back
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=mock" "-Dspring-boot.run.arguments=--qwen.mock.enabled=false"
+```
+
+启动后从页面填写千问配置即可。此模式下千问是真实服务，查询到的物料是内置模拟数据。
 
 ## 后端优化状态
 
@@ -130,6 +178,32 @@ $env:KINGDEE_CONFIG_FILE='D:\secure\kdwebapi.properties'
 java -jar kingdee-query-api-0.1.0.jar --kingdee.config-file=D:\secure\kdwebapi.properties
 ```
 
+服务器本机还可以通过聊天页面右上角的“金蝶配置”临时修改连接参数并执行“测试连接”。该入口及对应接口只允许回环地址访问；配置只写入后端内存，不修改 `kdwebapi.properties`，重启或点击“恢复启动配置”后重新使用配置文件内容。AppSecret 保存后不回显。
+
+## 千问连接配置
+
+默认读取外部配置文件：
+
+```text
+back/config/qwen.properties
+```
+
+可以复制模板后填写：
+
+```powershell
+Copy-Item back\config\qwen.example.properties back\config\qwen.properties
+```
+
+配置项为：
+
+```properties
+QWEN_BASE_URL=http://千问服务地址/v1/
+QWEN_API_KEY=API密钥
+QWEN_MODEL=qwen-main
+```
+
+存在 `qwen.properties` 时优先读取该文件；文件不存在时回退到同名 Windows 环境变量。页面保存的模型配置只存在内存，重启或点击“恢复启动配置”后回到配置文件内容。
+
 ## 开发运行
 
 ### 本地模拟模式
@@ -141,13 +215,13 @@ java -jar kingdee-query-api-0.1.0.jar --kingdee.config-file=D:\secure\kdwebapi.p
 - 不读取 `kdwebapi.properties`
 - 不访问金蝶 WebAPI
 - 后端返回内置测试物料数据
-- 可以体验下拉推荐、选择物料、查询并填充、增加/删除行
+- 可以体验自然语言查询、连续追问，以及高级查询的原有流程
 
 先启动后端模拟模式：
 
 ```powershell
 cd back
-.\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=mock
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=mock"
 ```
 
 再打开一个终端并启动前端：
@@ -185,6 +259,15 @@ LTP220
 碳纤维
 预浸料
 E40
+```
+
+智能查询可以直接尝试：
+
+```text
+查询牌号为 LTP220、数据状态为已审核的物料
+只看名称里带“厚”的那一条
+规范号为 HB6826-33285 的物料有哪些
+查看物料编码 100101010100007 的详情
 ```
 
 可以精确查询这些模拟物料编码：

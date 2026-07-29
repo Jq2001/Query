@@ -2,6 +2,7 @@ package com.haiying.kingdee.web;
 
 import com.haiying.kingdee.dto.ApiError;
 import com.haiying.kingdee.exception.AppException;
+import com.haiying.kingdee.exception.AiServiceException;
 import com.haiying.kingdee.exception.KingdeeAuthException;
 import com.haiying.kingdee.exception.KingdeeBusyException;
 import com.haiying.kingdee.exception.KingdeeConfigException;
@@ -68,6 +69,12 @@ public class ApiExceptionHandler {
     @ExceptionHandler(KingdeeQueryException.class)
     public ResponseEntity<ApiError> kingdeeQuery(KingdeeQueryException exception) {
         LOGGER.warn("kingdee_query_error message={}", exception.getMessage());
+        return error(HttpStatus.BAD_GATEWAY, exception);
+    }
+
+    @ExceptionHandler(AiServiceException.class)
+    public ResponseEntity<ApiError> aiService(AiServiceException exception) {
+        LOGGER.warn("ai_service_error code={} message={}", exception.getCode(), exception.getMessage());
         return error(HttpStatus.BAD_GATEWAY, exception);
     }
 
