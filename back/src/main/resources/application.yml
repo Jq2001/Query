@@ -8,6 +8,23 @@ spring:
   jackson:
     default-property-inclusion: non_null
 
+qwen:
+  config-file: ${QWEN_CONFIG_FILE:config/qwen.properties}
+  base-url: ${QWEN_BASE_URL:}
+  api-key: ${QWEN_API_KEY:}
+  model: ${QWEN_MODEL:qwen-main}
+  connect-timeout-seconds: 5
+  read-timeout-seconds: 60
+  # 查询计划只需要短 JSON；限制输出长度可避免模型长时间生成无关内容
+  max-tokens: 512
+  mock:
+    enabled: false
+  chat:
+    session-expire-minutes: 30
+    session-maximum-size: 1000
+    query-cache-seconds: 20
+    query-cache-maximum-size: 500
+
 kingdee:
   config-file: ${KINGDEE_CONFIG_FILE:config/kdwebapi.properties}
   client:

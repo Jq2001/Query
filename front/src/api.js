@@ -95,3 +95,78 @@ export function getRecords(moduleKey, codes, signal) {
     timeoutMs: 20000,
   });
 }
+
+export function sendChatMessage(conversationId, message, signal) {
+  return request("/api/chat/messages", {
+    method: "POST",
+    body: JSON.stringify({ conversationId, message }),
+    signal,
+    timeoutMs: 70000,
+  });
+}
+
+export function resetChatConversation(conversationId, signal) {
+  if (!conversationId) return Promise.resolve(null);
+  return request(
+    `/api/chat/conversations/${encodeURIComponent(conversationId)}`,
+    { method: "DELETE", signal, timeoutMs: 8000 },
+  );
+}
+
+export function getAiConfig(signal) {
+  return request("/api/ai/config", { signal, timeoutMs: 8000 });
+}
+
+export function saveAiConfig(config, signal) {
+  return request("/api/ai/config", {
+    method: "PUT",
+    body: JSON.stringify(config),
+    signal,
+    timeoutMs: 8000,
+  });
+}
+
+export function resetAiConfig(signal) {
+  return request("/api/ai/config/reset", {
+    method: "POST",
+    signal,
+    timeoutMs: 8000,
+  });
+}
+
+export function testAiConfig(signal) {
+  return request("/api/ai/config/test", {
+    method: "POST",
+    signal,
+    timeoutMs: 12000,
+  });
+}
+
+export function getKingdeeConfig(signal) {
+  return request("/api/kingdee/config", { signal, timeoutMs: 8000 });
+}
+
+export function saveKingdeeConfig(config, signal) {
+  return request("/api/kingdee/config", {
+    method: "PUT",
+    body: JSON.stringify(config),
+    signal,
+    timeoutMs: 8000,
+  });
+}
+
+export function resetKingdeeConfig(signal) {
+  return request("/api/kingdee/config/reset", {
+    method: "POST",
+    signal,
+    timeoutMs: 8000,
+  });
+}
+
+export function testKingdeeConfig(signal) {
+  return request("/api/kingdee/config/test", {
+    method: "POST",
+    signal,
+    timeoutMs: 20000,
+  });
+}

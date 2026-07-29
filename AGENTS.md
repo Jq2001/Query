@@ -8,9 +8,11 @@ When implementing from a selected generated mock, treat that image as the source
 
 ## Confirmed product decisions
 
-- Visual target: `docs/design/selected-concept.png` (Focused Search Workspace).
+- Primary chat visual target: `docs/design/chat-assistant-concept-desktop.png`. The legacy advanced-query workspace keeps its existing visual behavior.
 - The user enters a human-readable business number or name. The application stores the Kingdee internal FID only after a suggestion is selected.
-- Query results are written directly into the matching input-table row; do not add a separate result table or detail inspector.
+- The primary product experience is a GPT-style conversational material-data assistant: users ask questions in natural language and the assistant presents the requested Kingdee material data directly in the conversation. Natural-language results must not be written into the existing material entry table.
+- The conversational experience targets desktop web browsers only; mobile layouts and native clients are out of scope.
+- Runtime Qwen configuration may be changed from the page only when the HTTP client is on the backend server's loopback address. Overrides remain in backend memory, never return the API key, and reset on restart.
 - Each row supports fuzzy autocomplete plus an independent query action; the page also supports one-click batch query.
 - A single query accepts at most 200 material rows. Batch paste accepts Excel columns and common text separators.
 - Batch confirmation treats unselected input as an exact material code and sends one deduplicated detail request; it must not issue one autocomplete request per row.

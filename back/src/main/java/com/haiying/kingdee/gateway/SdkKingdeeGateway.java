@@ -119,12 +119,23 @@ public class SdkKingdeeGateway implements KingdeeGateway {
             final String filterString,
             final int limit
     ) {
+        return executeBillQuery(module, fieldKeys, filterString, 0, limit);
+    }
+
+    @Override
+    public List<List<Object>> executeBillQuery(
+            final ModuleDefinition module,
+            final List<String> fieldKeys,
+            final String filterString,
+            final int startRow,
+            final int limit
+    ) {
         final Map<String, Object> query = new LinkedHashMap<String, Object>();
         query.put("FormId", module.getFormId());
         query.put("FieldKeys", join(fieldKeys));
         query.put("FilterString", filterString == null ? "" : filterString);
         query.put("OrderString", module.getCodeField() + " ASC");
-        query.put("StartRow", 0);
+        query.put("StartRow", Math.max(0, startRow));
         query.put("Limit", Math.max(1, limit));
 
         long startedAt = System.currentTimeMillis();
@@ -142,9 +153,10 @@ public class SdkKingdeeGateway implements KingdeeGateway {
                 rows = new ArrayList<List<Object>>();
             }
             LOGGER.info(
-                    "kingdee_execute_success formId={} fieldCount={} limit={} rowCount={} durationMs={}",
+                    "kingdee_execute_success formId={} fieldCount={} startRow={} limit={} rowCount={} durationMs={}",
                     module.getFormId(),
                     fieldKeys.size(),
+                    startRow,
                     limit,
                     rows.size(),
                     elapsed(startedAt)
@@ -152,9 +164,10 @@ public class SdkKingdeeGateway implements KingdeeGateway {
             return rows;
         } catch (AppException exception) {
             LOGGER.warn(
-                    "kingdee_execute_failed formId={} fieldCount={} limit={} durationMs={} code={} reason={}",
+                    "kingdee_execute_failed formId={} fieldCount={} startRow={} limit={} durationMs={} code={} reason={}",
                     module.getFormId(),
                     fieldKeys.size(),
+                    startRow,
                     limit,
                     elapsed(startedAt),
                     exception.getCode(),
@@ -163,9 +176,10 @@ public class SdkKingdeeGateway implements KingdeeGateway {
             throw exception;
         } catch (Exception exception) {
             LOGGER.warn(
-                    "kingdee_execute_failed formId={} fieldCount={} limit={} durationMs={} reason={}",
+                    "kingdee_execute_failed formId={} fieldCount={} startRow={} limit={} durationMs={} reason={}",
                     module.getFormId(),
                     fieldKeys.size(),
+                    startRow,
                     limit,
                     elapsed(startedAt),
                     readableMessage(exception)

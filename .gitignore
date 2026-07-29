@@ -4,6 +4,7 @@ front/dist/
 .runtime/
 back/target/
 back/config/kdwebapi.properties
+back/config/qwen.properties
 back/config/field-capabilities.json
 runtime/logs/*.log
 release/*
